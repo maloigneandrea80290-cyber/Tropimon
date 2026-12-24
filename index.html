@@ -7,13 +7,13 @@
 <nav><input type=search id=q placeholder="Rechercher un objet ou un joueur…" aria-label=Recherche><select id=sort aria-label=Tri><option>Plus récentes</option><option>Prix croissant</option><option>Prix décroissant</option></select></nav><div class=row id=tabs></div><p id=notice role=status></p><h2 id=count></h2><div id=grid></div><p>Marché communautaire indépendant · <a style="color:#60e5b7" href="https://tropimon.fr/news/les-bases-de-l-economie">Économie de Tropimon ↗</a></p></main>
 <dialog id=box><button id=close aria-label=Fermer>×</button><h2 id=title></h2><form id=form></form><p id=error role=alert></p></dialog>
 <script>
-const URL_DB='',KEY='',demo=!URL_DB,$=id=>document.getElementById(id)
+const URL_DB='https://pxijcnqmshtbuoimuwsu.supabase.co',KEY='sb_publishable_l-P-pCQQn0Jfli4tp25j8A_Ek36U83q',demo=!URL_DB,$=id=>document.getElementById(id)
 const cats=['Tout','Poké Balls','Soins','Évolution','Baies','Ressources','Autres']
 const names=['','Poké Ball|Super Ball|Hyper Ball|Master Ball|Rapide Ball|Sombre Ball|Honor Ball|Filet Ball|Luxe Ball','Potion|Super Potion|Hyper Potion|Potion Max|Rappel|Rappel Max|Antidote|Guérison','Pierre Feu|Pierre Eau|Pierre Foudre|Pierre Plante|Pierre Lune|Pierre Soleil|Pierre Glace|Pierre Éclat|Pierre Nuit|Pierre Aube','Baie Oran|Baie Sitrus|Baie Ceriz|Baie Pecha|Baie Fraive|Baie Prine','Diamant|Émeraude|Lingot de fer|Lingot d’or|Charbon|Redstone|Lapis-lazuli|Quartz|Améthyste','Super Bonbon|Bonbon Exp. XL|Restes|Multi Exp.']
 const shapes=['','M5 1h6v1h2v2h2v8h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2z','M5 1h6v2h-1v3h2v2h2v5h-2v2H4v-2H2V8h2V6h2V3H5z','M8 1h4v2h2v8h-2v2h-2v2H4v-2H2V6h2V4h2V2h2z','M4 5h8v1h2v6h-2v2H9v1H6v-1H4v-2H2V7h2z','M4 2h8v2h2v2h1v2h-2v2h-2v2H9v2H7v-2H5v-2H3V8H1V6h1V4h2z','M1 4h3v2h1V4h6v2h2V4h2v8h-2v-2h-2v2H5v-2H3v2H1z']
 function art(c,n){let color=({'Super Ball':'#409bff','Hyper Ball':'#fdb731','Pierre Eau':'#56adff','Émeraude':'#47e8a0','Baie Sitrus':'#ffce55'})[n]||['','#ff5359','#e077fc','#ff9236','#538bff','#54e4ed','#9a8bff'][c]
 return '<figure style="--t:'+color+'44"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="'+color+'" stroke="#071422" d="'+shapes[c]+'"/><path fill="#132042" opacity=".36" d="M12 6h2v5h-2v2H9v1H6v-2h4v-2h2z"/>'+(['','<path fill="white" d="M2 9h12v2h-2v2h-2v1H6v-1H4v-2H2z"/><path fill="#152332" d="M1 7h14v2H1zM5 5h6v6H5z"/><path fill="white" d="M7 7h2v2H7z"/>','<path fill="#ffe193" d="M5 1h6v2H5z"/><path fill="#c6faff" d="M6 3h4v3H6z"/>','<path fill="#ffef91" d="M9 3h2v3H9v2h2l-5 5 1-4H5z"/>','<path fill="#61dc80" d="M7 6V3H4V1h4v2h2V2h4v2h-3v2z"/>','<path fill="#fff8" d="M2 6h12v2H2zM6 3h4v2H6z"/>',''][c])+'<path fill="#fff9" d="M4 5h2v2H4z"/></svg>'}
-let db,user=demo?'moi':null,cat=0,personal=false,rows=[]
+let chosen="";let db,user=demo?'moi':null,cat=0,personal=false,rows=[]
 const initial=['Poké Ball','Pierre Feu','Super Potion','Diamant','Baie Oran','Hyper Ball','Émeraude','Super Bonbon'].map((item,i)=>({id:i+1,item,category:[1,3,2,5,4,1,5,6][i],seller:'p'+i,vendor:['Mango','Luma','Aki','Nox'][i%4],qty:[16,1,8,32,12,4,16,2][i],price:[800,1250,400,3200,120,600,750,500][i]}))
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f ]/g,'').toLowerCase(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function draw(){
@@ -25,6 +25,12 @@ let dir=[0,1,-1][$('sort').selectedIndex];a.sort((x,y)=>dir*(x.price-y.price))
 $('count').textContent=(personal?'Mes échanges':'Annonces')+' · '+a.length
 $('grid').innerHTML=a.map(r=>'<article>'+art(r.category,r.item)+'<small>× '+r.qty+'</small></figure><h3>'+esc(r.item)+'</h3><small>'+esc(r.vendor)+(r.buyer?' → '+esc(r.customer):'')+'</small><footer><b>'+r.price.toLocaleString('fr-FR')+' P$ / lot</b><button class=on>'+(r.seller===user?'Gérer':r.buyer?'Réservé':'Réserver')+'</button></footer></article>').join('')||'<p>Aucun échange à afficher.</p>'
 $('grid').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>detail(a[i]))
+if(!personal&&!demo){
+let catalog=names.flatMap((list,i)=>i&&(!cat||i===cat)?list.split('|').filter(n=>clean(n).includes(clean($('q').value))&&!a.some(x=>clean(x.item)===clean(n))).map(n=>[n,i]):[])
+if(!a.length)$('grid').innerHTML='<p>Aucune annonce disponible pour le moment.</p>'
+if(catalog.length){
+$('grid').insertAdjacentHTML('beforeend','<h2 style="grid-column:1/-1">Catalogue · '+catalog.length+' objets sans offre</h2>'+catalog.map(([n,i])=>'<article>'+art(i,n)+'</figure><h3>'+n+'</h3><footer><small>'+cats[i]+'</small><button class=offer>Vendre</button></footer></article>').join(''))
+$('grid').querySelectorAll('.offer').forEach((b,i)=>b.onclick=()=>{chosen=catalog[i][0];$('sell').click();chosen=''})}}
 }
 async function refresh(){
 if(demo){rows=JSON.parse(localStorage.tropimon||'null')||initial;$('notice').textContent='Démo locale · Annonces et prix d’exemple. Aucun échange réel.'}
@@ -46,7 +52,7 @@ modal('Vendre un objet',pseudo+'<label>Objet<input name=item list=items maxlengt
 let r={vendor:d.nick,item:d.item.trim(),qty:+d.qty,price:+d.price,category:+d.category,seller:user};if(!r.item)throw Error()
 if(demo)rows.unshift({...r,id:Date.now()});else{let {error}=await db.from('tropimon_market').insert(r);if(error)throw error}
 personal=false;cat=0;$('q').value='';finish()})
-$('form').querySelector('[name=item]').oninput=e=>{let i=names.findIndex(n=>n.split('|').includes(e.target.value));$('form').elements.category.value=i>0?i:6}}
+$('form').querySelector('[name=item]').oninput=e=>{let i=names.findIndex(n=>n.split('|').includes(e.target.value));$('form').elements.category.value=i>0?i:6};if(chosen){let field=$('form').querySelector('[name=item]');field.value=chosen;field.dispatchEvent(new Event('input'))}}
 function finish(){if(demo)localStorage.tropimon=JSON.stringify(rows);$('box').close();refresh()}
 function detail(r){
 if(!user)return auth()
