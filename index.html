@@ -33,9 +33,38 @@ header button{border-color:transparent;background:none}
 aside h2{margin-bottom:0;font-size:17px}#desc{padding:18px;font:15px system-ui;min-height:145px}#desc .info,#desc p,#desc .rarity{color:#284b59}#actions{gap:8px;flex-wrap:wrap}
 section{background:none;padding:0}section h1{font-size:21px;letter-spacing:0}
 @media(max-width:760px){body{padding-top:18px}header{padding:5px}header button{font-size:12px;padding:4px}#screen{grid-template-columns:100%}#left,aside{padding:6px}#grid{max-height:240px}#stage{height:145px}#stage figure{min-height:0}#stage img{width:76px;height:76px}#desc{min-height:0;padding:8px}#desc p{margin:5px 0}#label{font-size:13px}#grid .sprite{font-size:9px}#filters{max-height:180px}}
+body{padding:0}
+#terminal{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#318ca7}
+header,#screen{width:100%;margin:0;box-shadow:none;border-radius:0}
+#screen:before,#screen:after{display:none}
+#screen{grid-template-rows:minmax(0,1fr)}
+#left,#preview{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:clamp(7px,1vw,22px)}
+#grid{flex:1 0 120px;max-height:none;grid-auto-rows:max-content;scrollbar-gutter:stable}
+#left>:not(#grid),#preview>:not(#stage){flex-shrink:0}
+#filters{max-height:min(32dvh,310px)}
+#stage{flex:1 0 145px;height:auto;container-type:size}
+#stage figure,#stage .sprite{min-height:0}
+#stage img{width:min(42cqw,55cqh);height:min(42cqw,55cqh)}
+#stage .picture{max-height:90cqh;height:90cqh}
+#desc{min-height:0;padding:clamp(9px,2vh,24px)}
+#desc p{margin:8px 0 14px}
+#grid .sprite img{width:62%;max-height:68%}
+#grid article{width:100%}
+main{padding:24px 0}
+@media(max-width:760px) and (orientation:portrait){
+#screen{grid-template-rows:48% 52%}
+#left,#preview{padding:5px}
+#stage{flex-basis:95px}
+#desc{padding:6px}#desc p{margin:3px 0;font-size:13px}
+#filters{max-height:16dvh}
+#count,#heading,aside h2,#origin{margin:2px 0;padding:3px 6px;font-size:12px}
+#label>*{padding:5px}
+}
+@media(max-width:760px) and (orientation:landscape){#screen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:550px){#stage{flex-basis:100px}.brand{width:auto;font-size:14px}header{padding:3px}#desc{padding:5px}#desc p{margin:3px 0}}
 </style>
-<header><div class=brand>Heavenna · Objets</div><button id=sales>Historique</button><button id=mine>Mes échanges</button><button id=login>Connexion</button><button id=admin hidden>Vendeurs</button><button hidden class=on id=sell>＋ Vendre un objet</button></header>
-<main><div id=screen><div id=left><div id=bar><input type=search id=q placeholder="Rechercher…" aria-label=Recherche><button id=toggle aria-expanded=false>▽ Filtres</button></div><div id=filters hidden><nav><select id=source aria-label="Origine"><option value="">Toutes les origines</option><option>Tropimon</option><option>Cobblemon</option><option>Minecraft</option></select><select id=kind aria-label="Type"><option value="">Objets et blocs</option><option>Objets</option><option>Blocs</option></select><select id=sort aria-label=Tri><option>Plus récentes</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nom A → Z</option><option>Nom Z → A</option></select></nav><div class=row id=tabs></div><div class=row id=tools><select id=sub aria-label="Sous-catégorie"></select><select id=rare aria-label="Rareté"></select><select id=shade aria-label="Couleur"></select><select id=series aria-label="Collection"></select><button id=clear>Réinitialiser</button></div></div><p id=notice role=status></p><h2 id=count></h2><div id=grid></div></div><aside id=preview aria-live=polite></aside></div><section><small>MARCHÉ INDÉPENDANT  /  SERVEUR TROPIMON</small><h1>Le marché d’Heavenna</h1><p>Réserve un objet ici, puis retrouve le vendeur sur Tropimon pour le payer en Pokédollars.</p></section>
+<div id=terminal><header><div class=brand>Heavenna · Objets</div><button id=sales>Historique</button><button id=mine>Mes échanges</button><button id=login>Connexion</button><button id=admin hidden>Vendeurs</button><button hidden class=on id=sell>＋ Vendre un objet</button></header>
+<div id=screen><div id=left><div id=bar><input type=search id=q placeholder="Rechercher…" aria-label=Recherche><button id=toggle aria-expanded=false>▽ Filtres</button></div><div id=filters hidden><nav><select id=source aria-label="Origine"><option value="">Toutes les origines</option><option>Tropimon</option><option>Cobblemon</option><option>Minecraft</option></select><select id=kind aria-label="Type"><option value="">Objets et blocs</option><option>Objets</option><option>Blocs</option></select><select id=sort aria-label=Tri><option>Plus récentes</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nom A → Z</option><option>Nom Z → A</option></select></nav><div class=row id=tabs></div><div class=row id=tools><select id=sub aria-label="Sous-catégorie"></select><select id=rare aria-label="Rareté"></select><select id=shade aria-label="Couleur"></select><select id=series aria-label="Collection"></select><button id=clear>Réinitialiser</button></div></div><p id=notice role=status></p><h2 id=count></h2><div id=grid></div></div><aside id=preview aria-live=polite></aside></div></div><main><section><small>MARCHÉ INDÉPENDANT  /  SERVEUR TROPIMON</small><h1>Le marché d’Heavenna</h1><p>Réserve un objet ici, puis retrouve le vendeur sur Tropimon pour le payer en Pokédollars.</p></section>
 <details><summary>Comment se déroule une vente ?</summary><p>Le vendeur fixe le prix du lot en Pokédollars. Après réservation, les deux pseudos apparaissent dans « Mes échanges ». Vérifie le pseudo, la quantité et le montant en jeu avant la remise. Le vendeur clôture ensuite la vente sur le site.</p><p>Les annonces ici sont indépendantes du terminal de commerce de Tropimon. Vérifie en jeu que ton objet est échangeable.</p></details>
 <details><summary>Tarifs des villageois en pièces reliques</summary><p>Ces repères concernent les marchands du serveur. Les joueurs fixent librement leurs prix en Pokédollars.</p><p>Livres Infinité, Fortune III ou Efficacité III · 32 pièces chacun<br>Livre Raccommodage · 48 pièces<br>Crâne de Wither squelette · 16 sacs<br>Œuf de villageois chez le marchand ambulant · 20 sacs</p><a href="https://tropimon.fr/news/update-18">Source · Tropimon 0.18 ↗</a></details>
 <p>4 383 références, variantes comprises. Clique sur une image pour l’agrandir. Vérifie en jeu si l’objet est échangeable.</p><p><small>Les variantes de couleur sont comptées séparément. Les étuis de mode représentent les cosmétiques Pokémon. Les titres descriptifs et les aperçus de collection sont indiqués sur les fiches.</small></p><p>Marché communautaire indépendant · <a style="color:#60e5b7" href="https://tropimon.fr/news/les-bases-de-l-economie">Économie de Tropimon ↗</a></p><p><small>Visuels · <a href="https://modrinth.com/modpack/tropimonmodpack/version/0.18.3">Modpack 0.18.3</a> · <a href="https://tropimon.fr/news">Collections Tropimon</a> · <a href="https://github.com/TinyTank800/MinecraftAllImages">Minecraft 1.21.1</a> · <a href="https://github.com/YuaZer/Cobblemon">Cobblemon</a></small></p></main>
